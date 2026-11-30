@@ -1,0 +1,28 @@
+sets: coco (64, 3, 336, 336)  cctv windows (15, 8, 3, 336, 336)
+
+== COCO: 64 frames
+  [onnxruntime fp32, 176s]
+   PE   old vs new : cos min 1.000000 mean 1.000000 | mse mean 0.00e+00 | max|d| 0.00e+00  bit-identical True
+   FTPE old vs new : cos min 1.000000 mean 1.000000 | mse mean 0.00e+00 | max|d| 0.00e+00  bit-identical True
+  [TensorRT fp16]
+   PE   old eng vs new eng : cos min 0.999944 mean 0.999978 | mse mean 4.38e-08 | max|d| 2.18e-03
+   PE   new eng vs fp32    : cos min 0.999825 mean 0.999938 | mse mean 1.21e-07 | max|d| 3.37e-03
+   FTPE old eng vs new eng : cos min 0.999998 mean 0.999999 | mse mean 2.39e-09 | max|d| 1.02e-03
+   FTPE new eng vs fp32    : cos min 0.999614 mean 0.999969 | mse mean 5.95e-08 | max|d| 2.78e-03
+   FTPE old eng vs fp32    : cos min 0.999614 mean 0.999969 | mse mean 6.13e-08 | max|d| 2.72e-03
+
+== CCTV windows: 120 frames
+  [onnxruntime fp32, 309s]
+   PE   old vs new : cos min 1.000000 mean 1.000000 | mse mean 0.00e+00 | max|d| 0.00e+00  bit-identical True
+   FTPE old vs new : cos min 1.000000 mean 1.000000 | mse mean 0.00e+00 | max|d| 0.00e+00  bit-identical True
+  [TensorRT fp16]
+   PE   old eng vs new eng : cos min 0.999395 mean 0.999955 | mse mean 8.71e-08 | max|d| 4.60e-03
+   PE   new eng vs fp32    : cos min 0.998647 mean 0.999881 | mse mean 2.33e-07 | max|d| 8.06e-03
+   FTPE old eng vs new eng : cos min 0.999998 mean 0.999999 | mse mean 2.38e-09 | max|d| 1.17e-03
+   FTPE new eng vs fp32    : cos min 0.999773 mean 0.999978 | mse mean 4.34e-08 | max|d| 2.34e-03
+   FTPE old eng vs fp32    : cos min 0.999773 mean 0.999977 | mse mean 4.54e-08 | max|d| 2.33e-03
+
+== throughput (fp16 engines, GPU time per call, frames/s)
+    8 frames: pe-old-eng     28.04 ms      285 fr/s | pe-new-eng     12.94 ms      618 fr/s | ftpe-old-eng   14.16 ms      565 fr/s | ftpe-new-eng   16.17 ms      495 fr/s
+   16 frames: pe-old-eng     44.14 ms      362 fr/s | pe-new-eng     23.20 ms      690 fr/s | ftpe-old-eng   24.96 ms      641 fr/s | ftpe-new-eng   22.74 ms      704 fr/s
+   64 frames: pe-old-eng    215.93 ms      296 fr/s | pe-new-eng     99.99 ms      640 fr/s | ftpe-old-eng   99.47 ms      643 fr/s | ftpe-new-eng   97.85 ms      654 fr/s
