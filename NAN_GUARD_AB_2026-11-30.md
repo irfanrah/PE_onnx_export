@@ -17,4 +17,4 @@ TensorRT vision engine, profile 1/4/16 (run.sh), `--fp16`:
 
 GPU compute median per trtexec. Outputs: cos(old_trt, new_trt) 0.99998–0.99999, both 0.99994–0.99997
 against fp32 onnxruntime; the difference is fp16 kernel ordering, not the removed guard.
-Scripts: `compare_old_new.py`, `build_trt_ab.sh` (engines/logs under trt_ab/, not committed).
+Scripts: `compare_old_new.py`, `build_trt_ab.sh` (engines/logs under trt_ab/, not committed). New files staged in `new_onnx/`.
