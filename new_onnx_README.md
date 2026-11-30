@@ -52,7 +52,7 @@ in the vision tower, 24 times in the text tower. TensorRT fuses attention only w
 pool only. Each of the 24 transformer blocks ran as separate kernels with the full
 (B, 16, 577, 577) attention matrix written to and read back from GPU memory.
 
-**2026.** The guard is provably unnecessary: softmax yields NaN only when a whole row is −inf, and
+**Q4 2026.** The guard is provably unnecessary: softmax yields NaN only when a whole row is −inf, and
 PE never builds such a row (the vision tower has no mask; the text causal/cls mask always keeps the
 diagonal). The export script now drops that line and nothing else. Everything else is as before:
 opset 17, legacy TorchScript tracer, dynamic batch axis, L2-normalized outputs. The new files were
