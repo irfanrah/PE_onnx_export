@@ -1,0 +1,179 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v101401] [b48] # trtexec --onnx=ftpe_new/FT_PE-Core-L14-336_260318_vision_no_mean_pooling.onnx --saveEngine=/tmp/claude-1100/-home-work-kur-TrainData-code/f28f7585-a6c1-4591-b0c3-0fd6a2c4ee9d/scratchpad/sweep_engines/ftpe_fp16.engine --fp16 --minShapes=video:1x1x3x336x336 --optShapes=video:1x32x3x336x336 --maxShapes=video:1x256x3x336x336
+[12/01/2026-09:50:30] [W] Weakly-typed networks have been deprecated in TensorRT. You can use the AutoCast tool (https://nvidia.github.io/TensorRT-Model-Optimizer/guides/8_autocast.html) to convert the network to be strongly typed.
+[12/01/2026-09:50:30] [I] === Model Options ===
+[12/01/2026-09:50:30] [I] Format: ONNX
+[12/01/2026-09:50:30] [I] Model: ftpe_new/FT_PE-Core-L14-336_260318_vision_no_mean_pooling.onnx
+[12/01/2026-09:50:30] [I] Output:
+[12/01/2026-09:50:30] [I] === Build Options ===
+[12/01/2026-09:50:30] [I] Memory Pools: workspace: default, dlaSRAM: default, dlaLocalDRAM: default, dlaGlobalDRAM: default, tacticSharedMem: default
+[12/01/2026-09:50:30] [I] avgTiming: 8
+[12/01/2026-09:50:30] [I] Precision: FP32+FP16
+[12/01/2026-09:50:30] [I] LayerPrecisions: 
+[12/01/2026-09:50:30] [I] Layer Device Types: 
+[12/01/2026-09:50:30] [I] Decomposable Attentions: 
+[12/01/2026-09:50:30] [I] Calibration: 
+[12/01/2026-09:50:30] [I] Refit: Disabled
+[12/01/2026-09:50:30] [I] Strip weights: Disabled
+[12/01/2026-09:50:30] [I] Version Compatible: Disabled
+[12/01/2026-09:50:30] [I] ONNX Plugin InstanceNorm: Disabled
+[12/01/2026-09:50:30] [I] ONNX kENABLE_UINT8_AND_ASYMMETRIC_QUANTIZATION_DLA flag: Disabled
+[12/01/2026-09:50:30] [I] TensorRT runtime: full
+[12/01/2026-09:50:30] [I] Lean DLL Path: 
+[12/01/2026-09:50:30] [I] Tempfile Controls: { in_memory: allow, temporary: allow }
+[12/01/2026-09:50:30] [I] Exclude Lean Runtime: Disabled
+[12/01/2026-09:50:30] [I] Sparsity: Disabled
+[12/01/2026-09:50:30] [I] Safe mode: Disabled
+[12/01/2026-09:50:30] [I] Build DLA standalone loadable: Disabled
+[12/01/2026-09:50:30] [I] Allow GPU fallback for DLA: Disabled
+[12/01/2026-09:50:30] [I] DirectIO mode: Disabled
+[12/01/2026-09:50:30] [I] Restricted mode: Disabled
+[12/01/2026-09:50:30] [I] Skip inference: Disabled
+[12/01/2026-09:50:30] [I] Save engine: /tmp/claude-1100/-home-work-kur-TrainData-code/f28f7585-a6c1-4591-b0c3-0fd6a2c4ee9d/scratchpad/sweep_engines/ftpe_fp16.engine
+[12/01/2026-09:50:30] [I] Load engine: 
+[12/01/2026-09:50:30] [I] Profiling verbosity: 0
+[12/01/2026-09:50:30] [I] Tactic sources: Using default tactic sources
+[12/01/2026-09:50:30] [I] timingCacheMode: local
+[12/01/2026-09:50:30] [I] timingCacheFile: 
+[12/01/2026-09:50:30] [I] Enable Compilation Cache: Enabled
+[12/01/2026-09:50:30] [I] Enable Monitor Memory: Disabled
+[12/01/2026-09:50:30] [I] errorOnTimingCacheMiss: Disabled
+[12/01/2026-09:50:30] [I] Preview Features: Use default preview flags.
+[12/01/2026-09:50:30] [I] MaxAuxStreams: -1
+[12/01/2026-09:50:30] [I] BuilderOptimizationLevel: -1
+[12/01/2026-09:50:30] [I] MaxTactics: -1
+[12/01/2026-09:50:30] [I] Calibration Profile Index: 0
+[12/01/2026-09:50:30] [I] Weight Streaming: Disabled
+[12/01/2026-09:50:30] [I] Runtime Platform: Same As Build
+[12/01/2026-09:50:30] [I] Debug Tensors: 
+[12/01/2026-09:50:30] [I] Distributive Independence: Disabled
+[12/01/2026-09:50:30] [I] Mark Unfused Tensors As Debug Tensors: Disabled
+[12/01/2026-09:50:30] [I] Input(s)s format: fp32:CHW
+[12/01/2026-09:50:30] [I] Output(s)s format: fp32:CHW
+[12/01/2026-09:50:30] [I] Input build shape (profile 0): video=1x1x3x336x336+1x32x3x336x336+1x256x3x336x336
+[12/01/2026-09:50:30] [I] Input calibration shapes: model
+[12/01/2026-09:50:30] [I] === System Options ===
+[12/01/2026-09:50:30] [I] Device: 0
+[12/01/2026-09:50:30] [I] DLACore: 
+[12/01/2026-09:50:30] [I] Plugins:
+[12/01/2026-09:50:30] [I] setPluginsToSerialize:
+[12/01/2026-09:50:30] [I] dynamicPlugins:
+[12/01/2026-09:50:30] [I] ignoreParsedPluginLibs: 0
+[12/01/2026-09:50:30] [I] 
+[12/01/2026-09:50:30] [I] === Inference Options ===
+[12/01/2026-09:50:30] [I] Batch: Explicit
+[12/01/2026-09:50:30] [I] Input inference shape : video=1x32x3x336x336
+[12/01/2026-09:50:30] [I] Iterations: 10
+[12/01/2026-09:50:30] [I] Duration: 3s (+ 200ms warm up)
+[12/01/2026-09:50:30] [I] Sleep time: 0ms
+[12/01/2026-09:50:30] [I] Idle time: 0ms
+[12/01/2026-09:50:30] [I] Inference Streams: 1
+[12/01/2026-09:50:30] [I] ExposeDMA: Disabled
+[12/01/2026-09:50:30] [I] Data transfers: Enabled
+[12/01/2026-09:50:30] [I] Spin-wait: Disabled
+[12/01/2026-09:50:30] [I] Multithreading: Disabled
+[12/01/2026-09:50:30] [I] CUDA Graph: Disabled
+[12/01/2026-09:50:30] [I] Separate profiling: Disabled
+[12/01/2026-09:50:30] [I] Time Deserialize: Disabled
+[12/01/2026-09:50:30] [I] Time Refit: Disabled
+[12/01/2026-09:50:30] [I] NVTX verbosity: 0
+[12/01/2026-09:50:30] [I] Persistent Cache Ratio: 0
+[12/01/2026-09:50:30] [I] Optimization Profile Index: 0
+[12/01/2026-09:50:30] [I] Weight Streaming Budget: 100.000000%
+[12/01/2026-09:50:30] [I] Inputs:
+[12/01/2026-09:50:30] [I] Debug Tensor Save Destinations:
+[12/01/2026-09:50:30] [I] Dump All Debug Tensor in Formats: 
+[12/01/2026-09:50:30] [I] === Reporting Options ===
+[12/01/2026-09:50:30] [I] Verbose: Disabled
+[12/01/2026-09:50:30] [I] Averages: 10 inferences
+[12/01/2026-09:50:30] [I] Percentiles: 90,95,99
+[12/01/2026-09:50:30] [I] Dump refittable layers:Disabled
+[12/01/2026-09:50:30] [I] Dump output: Disabled
+[12/01/2026-09:50:30] [I] Profile: Disabled
+[12/01/2026-09:50:30] [I] Export timing to JSON file: 
+[12/01/2026-09:50:30] [I] Export output to JSON file: 
+[12/01/2026-09:50:30] [I] Export profile to JSON file: 
+[12/01/2026-09:50:30] [I] 
+[12/01/2026-09:50:30] [I] === Device Information ===
+[12/01/2026-09:50:30] [I] Available Devices: 
+[12/01/2026-09:50:30] [I]   Device 0: "NVIDIA H100 80GB HBM3" UUID: GPU-b8f15c2c-8d49-49e5-5195-bba2787fd469
+[12/01/2026-09:50:30] [I] Selected Device: NVIDIA H100 80GB HBM3
+[12/01/2026-09:50:30] [I] Selected Device ID: 0
+[12/01/2026-09:50:30] [I] Selected Device UUID: GPU-b8f15c2c-8d49-49e5-5195-bba2787fd469
+[12/01/2026-09:50:30] [I] Compute Capability: 9.0
+[12/01/2026-09:50:30] [I] SMs: 132
+[12/01/2026-09:50:30] [I] Device Global Memory: 81079 MiB
+[12/01/2026-09:50:30] [I] Shared Memory per SM: 228 KiB
+[12/01/2026-09:50:30] [I] Memory Bus Width: 5120 bits (ECC enabled)
+[12/01/2026-09:50:30] [I] Application Compute Clock Rate: 1.98 GHz
+[12/01/2026-09:50:30] [I] Application Memory Clock Rate: 2.619 GHz
+[12/01/2026-09:50:30] [I] 
+[12/01/2026-09:50:30] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
+[12/01/2026-09:50:30] [I] 
+[12/01/2026-09:50:30] [I] TensorRT version: 10.14.1
+[12/01/2026-09:50:30] [I] Loading standard plugins
+[12/01/2026-09:50:30] [I] [TRT] [MemUsageChange] Init CUDA: CPU +0, GPU +0, now: CPU 55, GPU 1624 (MiB)
+[12/01/2026-09:50:31] [I] Start parsing network model.
+[12/01/2026-09:50:32] [I] [TRT] ----------------------------------------------------------------
+[12/01/2026-09:50:32] [I] [TRT] Input filename:   ftpe_new/FT_PE-Core-L14-336_260318_vision_no_mean_pooling.onnx
+[12/01/2026-09:50:32] [I] [TRT] ONNX IR version:  0.0.8
+[12/01/2026-09:50:32] [I] [TRT] Opset version:    17
+[12/01/2026-09:50:32] [I] [TRT] Producer name:    pytorch
+[12/01/2026-09:50:32] [I] [TRT] Producer version: 2.10.0
+[12/01/2026-09:50:32] [I] [TRT] Domain:           
+[12/01/2026-09:50:32] [I] [TRT] Model version:    0
+[12/01/2026-09:50:32] [I] [TRT] Doc string:       
+[12/01/2026-09:50:32] [I] [TRT] ----------------------------------------------------------------
+[12/01/2026-09:50:33] [I] Finished parsing network model. Parse time: 2.01194
+[12/01/2026-09:50:33] [I] Set shape of input tensor video for optimization profile 0 to: MIN=1x1x3x336x336 OPT=1x32x3x336x336 MAX=1x256x3x336x336
+[12/01/2026-09:50:33] [I] [TRT] [MemUsageChange] Init builder kernel library: CPU +520, GPU +8, now: CPU 2101, GPU 1634 (MiB)
+[12/01/2026-09:50:34] [I] [TRT] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[12/01/2026-09:50:37] [I] [TRT] Compiler backend is used during engine build.
+[12/01/2026-09:52:38] [I] [TRT] Detected 1 inputs and 1 output network tensors.
+[12/01/2026-09:52:40] [I] [TRT] Total Host Persistent Memory: 5616 bytes
+[12/01/2026-09:52:40] [I] [TRT] Total Device Persistent Memory: 0 bytes
+[12/01/2026-09:52:40] [I] [TRT] Max Scratch Memory: 2420778496 bytes
+[12/01/2026-09:52:40] [I] [TRT] [BlockAssignment] Started assigning block shifts. This will take 4 steps to complete.
+[12/01/2026-09:52:40] [I] [TRT] [BlockAssignment] Algorithm ShiftNTopDown took 0.014927ms to assign 2 blocks to 4 nodes requiring 2722768384 bytes.
+[12/01/2026-09:52:40] [I] [TRT] Total Activation Memory: 2722768384 bytes
+[12/01/2026-09:52:40] [I] [TRT] Total Weights Memory: 634708608 bytes
+[12/01/2026-09:52:40] [I] [TRT] Compiler backend is used during engine execution.
+[12/01/2026-09:52:40] [I] [TRT] Engine generation completed in 126.215 seconds.
+[12/01/2026-09:52:40] [I] [TRT] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 603 MiB, GPU 16804 MiB
+[12/01/2026-09:52:41] [I] Created engine with size: 614.706 MiB
+[12/01/2026-09:52:41] [I] Engine built in 128.134 sec.
+[12/01/2026-09:52:43] [I] [TRT] Loaded engine size: 614 MiB
+[12/01/2026-09:52:43] [I] Engine deserialized in 0.279683 sec.
+[12/01/2026-09:52:44] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +2596, now: CPU 0, GPU 3201 (MiB)
+[12/01/2026-09:52:44] [I] Setting persistentCacheLimit to 0 bytes.
+[12/01/2026-09:52:44] [I] Set shape of input tensor video to: 1x32x3x336x336
+[12/01/2026-09:52:44] [I] Created execution context with device memory size: 2596.63 MiB
+[12/01/2026-09:52:44] [I] Using random values for input video
+[12/01/2026-09:52:44] [I] Input binding for video with dimensions 1x32x3x336x336 is created.
+[12/01/2026-09:52:44] [I] Output binding for video_embedding with dimensions 1x32x1024 is created.
+[12/01/2026-09:52:44] [I] Starting inference
+[12/01/2026-09:52:47] [I] Warmup completed 7 queries over 200 ms
+[12/01/2026-09:52:47] [I] Timing trace has 68 queries over 3.08704 s
+[12/01/2026-09:52:47] [I] 
+[12/01/2026-09:52:47] [I] === Trace details ===
+[12/01/2026-09:52:47] [I] Trace averages of 10 runs:
+[12/01/2026-09:52:47] [I] Average on 10 runs - GPU latency: 53.0277 ms - Host latency: 53.8403 ms (enqueue 2.10953 ms)
+[12/01/2026-09:52:47] [I] Average on 10 runs - GPU latency: 40.1226 ms - Host latency: 40.94 ms (enqueue 1.56412 ms)
+[12/01/2026-09:52:47] [I] Average on 10 runs - GPU latency: 46.2045 ms - Host latency: 47.0209 ms (enqueue 1.56483 ms)
+[12/01/2026-09:52:47] [I] Average on 10 runs - GPU latency: 46.8465 ms - Host latency: 47.6617 ms (enqueue 1.57351 ms)
+[12/01/2026-09:52:47] [I] Average on 10 runs - GPU latency: 38.5509 ms - Host latency: 39.3625 ms (enqueue 1.53591 ms)
+[12/01/2026-09:52:47] [I] Average on 10 runs - GPU latency: 54.2882 ms - Host latency: 55.1081 ms (enqueue 1.7854 ms)
+[12/01/2026-09:52:47] [I] 
+[12/01/2026-09:52:47] [I] === Performance summary ===
+[12/01/2026-09:52:47] [I] Throughput: 22.0275 qps
+[12/01/2026-09:52:47] [I] Latency: min = 32.9693 ms, max = 71.1261 ms, mean = 45.7335 ms, median = 33.9016 ms, percentile(90%) = 70.6068 ms, percentile(95%) = 70.7791 ms, percentile(99%) = 71.1261 ms
+[12/01/2026-09:52:47] [I] Enqueue Time: min = 1.14136 ms, max = 3.41837 ms, mean = 1.87914 ms, median = 1.72717 ms, percentile(90%) = 3.28149 ms, percentile(95%) = 3.33228 ms, percentile(99%) = 3.41837 ms
+[12/01/2026-09:52:47] [I] H2D Latency: min = 0.794556 ms, max = 0.848083 ms, mean = 0.805978 ms, median = 0.802551 ms, percentile(90%) = 0.819092 ms, percentile(95%) = 0.829468 ms, percentile(99%) = 0.848083 ms
+[12/01/2026-09:52:47] [I] GPU Compute Time: min = 32.1588 ms, max = 70.2871 ms, mean = 44.9179 ms, median = 33.0884 ms, percentile(90%) = 69.7906 ms, percentile(95%) = 69.9706 ms, percentile(99%) = 70.2871 ms
+[12/01/2026-09:52:47] [I] D2H Latency: min = 0.00836182 ms, max = 0.0107422 ms, mean = 0.00964849 ms, median = 0.00976562 ms, percentile(90%) = 0.0101318 ms, percentile(95%) = 0.0102539 ms, percentile(99%) = 0.0107422 ms
+[12/01/2026-09:52:47] [I] Total Host Walltime: 3.08704 s
+[12/01/2026-09:52:47] [I] Total GPU Compute Time: 3.05442 s
+[12/01/2026-09:52:47] [W] * GPU compute time is unstable, with coefficient of variance = 36.5089%.
+[12/01/2026-09:52:47] [W]   If not already in use, locking GPU clock frequency or adding --useSpinWait may improve the stability.
+[12/01/2026-09:52:47] [I] Explanations of the performance metrics are printed in the verbose logs.
+[12/01/2026-09:52:47] [I] 
+&&&& PASSED TensorRT.trtexec [TensorRT v101401] [b48] # trtexec --onnx=ftpe_new/FT_PE-Core-L14-336_260318_vision_no_mean_pooling.onnx --saveEngine=/tmp/claude-1100/-home-work-kur-TrainData-code/f28f7585-a6c1-4591-b0c3-0fd6a2c4ee9d/scratchpad/sweep_engines/ftpe_fp16.engine --fp16 --minShapes=video:1x1x3x336x336 --optShapes=video:1x32x3x336x336 --maxShapes=video:1x256x3x336x336

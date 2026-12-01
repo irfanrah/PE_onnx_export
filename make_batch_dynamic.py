@@ -28,6 +28,7 @@ import onnx
 from onnx import helper, numpy_helper
 
 SHAPE_ARG = {"Reshape": 1, "Expand": 1, "ConstantOfShape": 0, "Tile": 1}
+COMPOUND_K = {8, 16, 577}   # batch merged with attn_pool heads, transformer heads, or tokens
 
 
 def main():
@@ -122,8 +123,13 @@ def main():
         slots = {p: 1 for p, x in enumerate(v) if x == baked}
         has_neg1 = any(x == -1 for x in v)
         if not slots:
-            # compound: one slot = baked*K, no -1 already -> -1 (Reshape only), else splice B*K
-            comp = {p: x // baked for p, x in enumerate(v) if x > baked and x % baked == 0}
+            # compound: one slot = baked*K (head-merged batch, K in {pool heads 8, heads 16, tokens
+            # 577}), no -1 already -> -1 (Reshape only), else splice B*K. Any other multiple of the
+            # batch is a coincidence: PE's RoPE grid reshape is [576, -1] with 576 = 24*24 patches
+            # (= 12*48), and rewriting it to [B*48, -1] made TRT deduce B == 12 from the element
+            # count and pin the whole engine to batch 12.
+            comp = {p: x // baked for p, x in enumerate(v)
+                    if x > baked and x % baked == 0 and x // baked in COMPOUND_K}
             if not comp:
                 continue
             if n.op_type == "Reshape" and not has_neg1 and len(comp) == 1 \

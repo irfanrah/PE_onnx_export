@@ -1,0 +1,8 @@
+[12/01/2026-10:01:11] [TRT] [E] ITensor::setType: Error Code 3: API Usage Error (Parameter check failed, condition: dataType == outType. UNSUPPORTED_STATESet network output type Half must be same as inferred output type Float for a strongly typed network. If specific network output type is required, consider using a nvinfer1::ICastLayer. In setType at /_src/optimizer/api/network.cpp:4437)
+[trt] building strongly_typed engine, profile BT 1/32/256 …
+[12/01/2026-10:01:54] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+[trt] NOTE: static-BT engine (profile pinned at 12). Production tolerates this by padding to opt_bt; batches != 12 are not supported by this engine.
+[trt] WARNING: requested profile [1, 32, 256] but TRT built [12, 12, 12] — the graph still pins the batch
+[trt] wrote /tmp/claude-1100/-home-work-kur-TrainData-code/f28f7585-a6c1-4591-b0c3-0fd6a2c4ee9d/scratchpad/sweep_engines/int8_oproj.engine (325 MB) + .json sidecar
+[trt] NOTE: static-BT engine (profile pinned at 12). Production tolerates this by padding to opt_bt; batches != 12 are not supported by this engine.
+{'inputs': ['input'], 'outputs': ['output'], 'input_dtype': 'DataType.FLOAT', 'profile_min': [12, 3, 336, 336], 'profile_opt': [12, 3, 336, 336], 'profile_max': [12, 3, 336, 336], 'output_shape': [12, 1024], 'dynamic_batch': False, 'contract_ok': True}

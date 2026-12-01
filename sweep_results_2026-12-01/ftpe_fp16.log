@@ -1,0 +1,16 @@
+ftpe_fp16: profile 1..256 (dynamic), sizes [1, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256], frames (512, 3, 336, 336)
+  N=   1      3.60 ms (min    3.49)      278 fr/s (min-based     287)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N=   2      4.46 ms (min    4.43)      449 fr/s (min-based     451)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N=   4      6.19 ms (min    6.15)      646 fr/s (min-based     650)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N=   8     10.64 ms (min   10.55)      752 fr/s (min-based     759)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N=  12     14.68 ms (min   14.42)      817 fr/s (min-based     832)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N=  16     19.28 ms (min   18.88)      830 fr/s (min-based     848)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N=  24     28.05 ms (min   27.20)      856 fr/s (min-based     882)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N=  32     33.18 ms (min   32.17)      965 fr/s (min-based     995)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N=  48     54.35 ms (min   53.48)      883 fr/s (min-based     897)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N=  64     72.09 ms (min   70.17)      888 fr/s (min-based     912)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N=  96    106.65 ms (min  105.39)      900 fr/s (min-based     911)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N= 128    161.20 ms (min  140.77)      794 fr/s (min-based     909)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N= 192    255.96 ms (min  210.64)      750 fr/s (min-based     912)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+  N= 256    382.43 ms (min  279.71)      669 fr/s (min-based     915)  cos_all min 0.99961 mean 0.99997  mse 4.89e-08  gate cos_video 0.99999  random cos 0.99999  inv 0.0e+00
+SWEEP_DONE /tmp/claude-1100/-home-work-kur-TrainData-code/f28f7585-a6c1-4591-b0c3-0fd6a2c4ee9d/scratchpad/sweep_results/ftpe_fp16.json
