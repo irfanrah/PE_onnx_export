@@ -39,8 +39,8 @@ def time_stats(E, n, min_s=20.0, min_iters=40, max_iters=200):
         a.record(); E.ctx.execute_async_v3(s); b.record(); torch.cuda.synchronize()
         times.append(a.elapsed_time(b))
     t = np.array(times)
-    return {"n": n, "mean_ms": float(t.mean()), "median_ms": float(np.median(t)), "p95_ms": float(np.percentile(t, 95)),
-            "max_ms": float(t.max()), "min_ms": float(t.min()), "iters": int(len(t)),
+    return {"n": n, "mean_ms": float(t.mean()), "std_ms": float(t.std()), "median_ms": float(np.median(t)),
+            "p95_ms": float(np.percentile(t, 95)), "max_ms": float(t.max()), "min_ms": float(t.min()), "iters": int(len(t)),
             "fps_mean": n / float(t.mean()) * 1e3, "fps_min": n / float(t.min()) * 1e3}
 
 
@@ -50,7 +50,8 @@ def main():
     ap.add_argument("--budget-ms", type=float, default=500.0)
     ap.add_argument("--frames", required=True); ap.add_argument("--index", required=True); ap.add_argument("--ref", required=True)
     ap.add_argument("--out", required=True); ap.add_argument("--name", default=None)
-    ap.add_argument("--start", type=int, default=None, help="first probe (default: engine max)")
+    ap.add_argument("--repeats", type=int, default=1, help="independent re-measurements of the p95 limit")
+    ap.add_argument("--min-s", type=float, default=20.0); ap.add_argument("--min-iters", type=int, default=40)
     a = ap.parse_args()
     E = Engine(a.engine, a.layout)
     name = a.name or os.path.basename(a.engine)
@@ -59,9 +60,9 @@ def main():
 
     def ev(n):
         if n not in cache:
-            cache[n] = time_stats(E, n)
+            cache[n] = time_stats(E, n, min_s=a.min_s, min_iters=a.min_iters)
             r = cache[n]
-            print(f"  N={n:4d}  mean {r['mean_ms']:8.2f}  p95 {r['p95_ms']:8.2f}  max {r['max_ms']:8.2f}  "
+            print(f"  N={n:4d}  mean {r['mean_ms']:8.2f} +- {r['std_ms']:6.2f}  p95 {r['p95_ms']:8.2f}  max {r['max_ms']:8.2f}  "
                   f"min {r['min_ms']:8.2f}  median {r['median_ms']:8.2f}  ({r['iters']} it)  {r['fps_mean']:6.1f} fr/s", flush=True)
         return cache[n]
 
@@ -107,9 +108,41 @@ def main():
               f"gate cos_video {p['bench_video']['cos_video_mean']:.5f} mse_video {p['bench_video']['mse_video_mean']:.2e}  "
               f"random cos {p['random']['cos_mean']:.5f}  max|d| vs batch1 {p['batch_invariance_maxabs_vs_batch1']:.1e}", flush=True)
 
+    # repeats: re-measure the p95 limit from scratch, bisecting in a +-25 % bracket around run 1
+    repeats = [{"run": 1, **limits["p95_ms"]["stats"]}] if limits["p95_ms"]["n"] else []
+    n1 = limits["p95_ms"]["n"]
+    for r in range(2, a.repeats + 1):
+        if not n1:
+            break
+        cache.clear()
+        lo, hi = max(E.min_n, int(n1 * 0.75)), min(E.max_n, int(n1 * 1.25) + 1)
+        while ev(lo)["p95_ms"] >= a.budget_ms and lo > E.min_n:
+            lo = max(E.min_n, lo // 2)
+        while ev(hi)["p95_ms"] < a.budget_ms and hi < E.max_n:
+            hi = min(E.max_n, hi * 2)
+        if ev(hi)["p95_ms"] < a.budget_ms:
+            lo = hi
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if ev(mid)["p95_ms"] < a.budget_ms:
+                lo = mid
+            else:
+                hi = mid
+        repeats.append({"run": r, **cache[lo]})
+        print(f"  repeat {r}: limit[p95 < {a.budget_ms:.0f}] = {lo}", flush=True)
+    agg = {}
+    if repeats:
+        for k in ["n", "mean_ms", "std_ms", "p95_ms", "max_ms", "min_ms", "fps_mean"]:
+            v = np.array([x[k] for x in repeats], dtype=float)
+            agg[k] = {"mean": float(v.mean()), "std": float(v.std()), "min": float(v.min()), "max": float(v.max())}
+        print(f"  {len(repeats)} runs: N {agg['n']['mean']:.1f} +- {agg['n']['std']:.1f}  mean {agg['mean_ms']['mean']:.2f} +- {agg['mean_ms']['std']:.2f} ms  "
+              f"p95 {agg['p95_ms']['mean']:.2f} +- {agg['p95_ms']['std']:.2f}  max {agg['max_ms']['mean']:.2f} +- {agg['max_ms']['std']:.2f}  "
+              f"fr/s {agg['fps_mean']['mean']:.1f} +- {agg['fps_mean']['std']:.1f}", flush=True)
+
     json.dump({"engine": a.engine, "name": name, "budget_ms": a.budget_ms, "profile": [E.min_n, E.max_n],
                "device_memory_gib": E.eng.device_memory_size_v2 / 2**30,
-               "points": [cache[k] for k in sorted(cache)], "limits": limits, "parity": par},
+               "points": [cache[k] for k in sorted(cache)], "limits": limits, "parity": par,
+               "repeats": repeats, "aggregate": agg},
               open(a.out, "w"), indent=1)
     print("LIMIT_DONE", a.out)
 
