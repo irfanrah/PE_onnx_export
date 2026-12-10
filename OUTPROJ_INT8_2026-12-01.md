@@ -49,7 +49,7 @@ pipeline (default off) with this measurement recorded in `src/int8/README.md`.
 Side finding: production's vendored `_make_axis0_dynamic` (`src/int8/axis0.py`) rewrites nothing
 on modelopt output, because modelopt emits Reshape shapes as `Constant` nodes, which
 onnx-graphsurgeon imports as Variables, not `gs.Constant`. That is why every INT8 engine's profile
-collapses to 12/12/12. `make_batch_dynamic.py` in this repo rewrites the proto directly and gives
+collapses to 12/12/12. `batch_dynamic.py` (now in Research-AI-mono `PE_FineTuning/src/int8/`, formerly `make_batch_dynamic.py` here) rewrites the proto directly and gives
 a truly dynamic INT8 graph (used for the sweep below; not a change to the deployed engine).
 
 ## 3. Batch-size sweep (1 → 256 frames per call, H100)
