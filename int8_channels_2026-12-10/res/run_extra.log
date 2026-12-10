@@ -1,0 +1,81 @@
+int8_p1-12-16.engine {'n': 12, 'cos_min': 0.9999997615814209, 'cos_mean': 1.0, 'maxabs': 0.0, 'mem_gib': 0.1496429443359375}
+int8_p1-128-128.engine {'n': 128, 'cos_min': 0.9998830556869507, 'cos_mean': 0.9999920725822449, 'maxabs': 0.0014374647289514542, 'mem_gib': 1.1971435546875}
+int8_p1-16-16.engine {'n': 16, 'cos_min': 0.9999810457229614, 'cos_mean': 0.9999926090240479, 'maxabs': 0.0010750740766525269, 'mem_gib': 0.1496429443359375}
+int8_p1-16-64.engine {'n': 16, 'cos_min': 0.9998830556869507, 'cos_mean': 0.9999920725822449, 'maxabs': 0.0014374647289514542, 'mem_gib': 0.59857177734375}
+int8_p1-256-512.engine {'n': 256, 'cos_min': 0.9998830556869507, 'cos_mean': 0.9999920725822449, 'maxabs': 0.0014374647289514542, 'mem_gib': 4.78857421875}
+int8_p1-32-32.engine {'n': 32, 'cos_min': 0.9999810457229614, 'cos_mean': 0.9999926090240479, 'maxabs': 0.0010750740766525269, 'mem_gib': 0.299285888671875}
+int8_p1-512-512.engine {'n': 512, 'cos_min': 0.9998830556869507, 'cos_mean': 0.9999920725822449, 'maxabs': 0.0014374647289514542, 'mem_gib': 4.506959915161133}
+int8_p1-64-64.engine {'n': 64, 'cos_min': 0.9998830556869507, 'cos_mean': 0.9999920725822449, 'maxabs': 0.0014374647289514542, 'mem_gib': 0.59857177734375}
+  static12_c12 N=  751 (63 calls)  mean  2605.0  p95  4349.0  max  4542.9 ms
+  static12_c12 N=  552 (46 calls)  mean   488.2  p95   488.8  max   488.9 ms
+  static12_c12 N=  651 (55 calls)  mean  1531.5  p95  2384.3  max  2479.1 ms
+  static12_c12 N=  601 (51 calls)  mean  1001.0  p95  1415.4  max  1461.5 ms
+  static12_c12 N=  576 (48 calls)  mean   605.8  p95   691.9  max   701.4 ms
+  static12_c12 N=  564 (47 calls)  mean   498.0  p95   498.1  max   498.2 ms
+  static12_c12 N=  570 (48 calls)  mean   605.6  p95   691.5  max   701.1 ms
+  static12_c12 N=  567 (48 calls)  mean   606.0  p95   692.0  max   701.4 ms
+  static12_c12 N=  565 (48 calls)  mean   604.4  p95   690.0  max   699.6 ms
+static12_c12 chunk 12: max channels with p95 < 500 ms = 564
+  static12_c12 N=  529 (45 calls)  mean   477.1  p95   477.2  max   477.2 ms
+  static12_c12 N=  386 (33 calls)  mean   349.6  p95   350.2  max   350.5 ms
+  static12_c12 N=  193 (17 calls)  mean   179.8  p95   179.8  max   180.3 ms
+  static12_c12 N=  289 (25 calls)  mean   265.1  p95   265.2  max   265.2 ms
+  static12_c12 N=  337 (29 calls)  mean   307.4  p95   307.6  max   307.7 ms
+  static12_c12 N=  361 (31 calls)  mean   328.0  p95   328.1  max   328.9 ms
+  static12_c12 N=  373 (32 calls)  mean   338.7  p95   338.8  max   339.5 ms
+  static12_c12 N=  379 (32 calls)  mean   340.0  p95   340.1  max   340.1 ms
+  static12_c12 N=  382 (32 calls)  mean   339.4  p95   339.4  max   339.4 ms
+  static12_c12 N=  384 (32 calls)  mean   339.5  p95   340.1  max   340.1 ms
+  static12_c12 N=  385 (33 calls)  mean   350.3  p95   350.6  max   350.8 ms
+static12_c12 chunk 12: max channels with p95 < 350 ms = 384
+  p1-12-16_c16 N=  677 (43 calls)  mean  2571.9  p95  4281.6  max  4471.2 ms
+  p1-12-16_c16 N=  493 (31 calls)  mean   484.0  p95   484.2  max   484.2 ms
+  p1-12-16_c16 N=  585 (37 calls)  mean  1433.0  p95  2205.4  max  2291.2 ms
+  p1-12-16_c16 N=  539 (34 calls)  mean   868.1  p95  1172.9  max  1206.7 ms
+  p1-12-16_c16 N=  516 (33 calls)  mean   596.7  p95   676.9  max   685.7 ms
+  p1-12-16_c16 N=  504 (32 calls)  mean   495.6  p95   495.8  max   496.1 ms
+  p1-12-16_c16 N=  510 (32 calls)  mean   509.6  p95   517.6  max   518.5 ms
+  p1-12-16_c16 N=  507 (32 calls)  mean   498.2  p95   498.3  max   498.4 ms
+  p1-12-16_c16 N=  508 (32 calls)  mean   497.4  p95   497.5  max   497.7 ms
+  p1-12-16_c16 N=  509 (32 calls)  mean   499.7  p95   499.8  max   499.8 ms
+p1-12-16_c16 chunk 16: max channels with p95 < 500 ms = 509
+  p1-12-16_c16 N=  479 (30 calls)  mean   470.5  p95   470.5  max   471.7 ms
+  p1-12-16_c16 N=  345 (22 calls)  mean   339.6  p95   340.3  max   340.3 ms
+  p1-12-16_c16 N=  412 (26 calls)  mean   403.5  p95   404.0  max   404.1 ms
+  p1-12-16_c16 N=  378 (24 calls)  mean   372.6  p95   372.8  max   373.1 ms
+  p1-12-16_c16 N=  361 (23 calls)  mean   356.1  p95   356.3  max   356.3 ms
+  p1-12-16_c16 N=  353 (23 calls)  mean   348.9  p95   349.1  max   349.2 ms
+  p1-12-16_c16 N=  357 (23 calls)  mean   352.3  p95   352.5  max   352.7 ms
+  p1-12-16_c16 N=  355 (23 calls)  mean   350.5  p95   350.8  max   350.8 ms
+  p1-12-16_c16 N=  354 (23 calls)  mean   349.8  p95   350.1  max   350.3 ms
+p1-12-16_c16 chunk 16: max channels with p95 < 350 ms = 353
+  p1-12-16_c12 N=  744 (62 calls)  mean  2485.4  p95  4128.4  max  4310.9 ms
+  p1-12-16_c12 N=  546 (46 calls)  mean   487.1  p95   487.2  max   487.3 ms
+  p1-12-16_c12 N=  645 (54 calls)  mean  1418.0  p95  2176.5  max  2260.7 ms
+  p1-12-16_c12 N=  595 (50 calls)  mean   865.6  p95  1166.3  max  1199.6 ms
+  p1-12-16_c12 N=  570 (48 calls)  mean   584.5  p95   653.9  max   661.6 ms
+  p1-12-16_c12 N=  558 (47 calls)  mean   505.5  p95   529.9  max   533.8 ms
+  p1-12-16_c12 N=  552 (46 calls)  mean   488.5  p95   488.6  max   488.6 ms
+  p1-12-16_c12 N=  555 (47 calls)  mean   494.0  p95   494.2  max   494.3 ms
+  p1-12-16_c12 N=  556 (47 calls)  mean   495.2  p95   495.3  max   495.3 ms
+  p1-12-16_c12 N=  557 (47 calls)  mean   495.8  p95   495.9  max   496.0 ms
+p1-12-16_c12 chunk 12: max channels with p95 < 500 ms = 557
+  p1-12-16_c12 N=  524 (44 calls)  mean   466.8  p95   466.9  max   466.9 ms
+  p1-12-16_c12 N=  382 (32 calls)  mean   339.9  p95   340.4  max   341.3 ms
+  p1-12-16_c12 N=  453 (38 calls)  mean   403.7  p95   404.1  max   404.3 ms
+  p1-12-16_c12 N=  417 (35 calls)  mean   372.2  p95   372.9  max   373.1 ms
+  p1-12-16_c12 N=  399 (34 calls)  mean   355.8  p95   356.1  max   356.7 ms
+  p1-12-16_c12 N=  390 (33 calls)  mean   347.8  p95   348.1  max   348.1 ms
+  p1-12-16_c12 N=  394 (33 calls)  mean   351.8  p95   352.0  max   352.5 ms
+  p1-12-16_c12 N=  392 (33 calls)  mean   349.8  p95   350.0  max   350.1 ms
+  p1-12-16_c12 N=  391 (33 calls)  mean   349.2  p95   349.3  max   349.9 ms
+p1-12-16_c12 chunk 12: max channels with p95 < 350 ms = 391
+p12-16_bt16_b K= 30 x bt 16 =  480 ch  mean   978.6 median   983.9 p95  1445.1 max  1517.0 ms  late 0 failed 0
+p12-16_bt16_b K= 31 x bt 16 =  496 ch  mean  1361.6 median  1359.6 p95  2108.9 max  2177.3 ms  late 0 failed 0
+p16-16_bt16 K= 16 x bt 16 =  256 ch  mean    25.4 median    25.0 p95    45.6 max    46.0 ms  late 0 failed 0
+p16-16_bt16 K= 28 x bt 16 =  448 ch  mean    74.6 median    79.0 p95   115.2 max   123.8 ms  late 0 failed 0
+p16-16_bt16 K= 32 x bt 16 =  512 ch  mean    75.2 median    73.4 p95   123.2 max   123.8 ms  late 0 failed 0
+p16-16_bt16 K= 36 x bt 16 =  576 ch  mean  1325.3 median  1325.7 p95  2029.3 max  2117.0 ms  late 0 failed 0
+p16-16_bt16 K= 37 x bt 16 =  592 ch  mean  1644.3 median  1648.7 p95  2593.5 max  2698.6 ms  late 0 failed 0
+p64_bt64_b K= 10 x bt 64 =  640 ch  mean  1677.4 median  1676.7 p95  2593.0 max  2669.3 ms  late 0 failed 0
+EXTRA_DONE

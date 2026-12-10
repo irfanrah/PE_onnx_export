@@ -1,0 +1,28 @@
+{
+ "name": "static12",
+ "engine": "/home/work/kur_TrainData/finetune_pe/code/Research-AI-mono/PE_FineTuning/output/int8/mrg_b33f33a33/engines/int8_sigma2_5_max_fp16_bt12_p1-12-16.engine",
+ "profile": [
+  12,
+  12,
+  12
+ ],
+ "device_memory_gib": 0.11223220825195312,
+ "rows": [
+  {
+   "n": 12,
+   "mean_ms": 10.65144387624597,
+   "std_ms": 0.02681992917689632,
+   "median_ms": 10.645040035247803,
+   "p95_ms": 10.713724708557129,
+   "min_ms": 10.61571216583252,
+   "max_ms": 10.822015762329102,
+   "iters": 372,
+   "fps": 1127.2855677635462,
+   "cos_min": 0.9950422644615173,
+   "cos_mean": 0.996362030506134,
+   "gate_cos_video": 0.9980515241622925,
+   "gate_mse_video": 3.8055231925682165e-06,
+   "random_cos": 0.9955455660820007
+  }
+ ]
+}

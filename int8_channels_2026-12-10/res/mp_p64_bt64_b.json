@@ -1,0 +1,18 @@
+{
+ "tag": "p64_bt64_b",
+ "engine": "/tmp/claude-1100/s/461519410036/scratchpad/int8_ch/engines/int8_p1-64-64.engine",
+ "bt": 64,
+ "rows": [
+  {
+   "K": 10,
+   "bt": 64,
+   "channels": 640,
+   "mean_ms": 1677.3606675011772,
+   "median_ms": 1676.7144203186035,
+   "p95_ms": 2592.9598331451416,
+   "max_ms": 2669.3451404571533,
+   "late": 0,
+   "failed": 0
+  }
+ ]
+}
