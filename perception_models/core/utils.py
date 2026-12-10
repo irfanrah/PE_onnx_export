@@ -58,9 +58,12 @@ def manual_scaled_dot_product_attention(q, k, v, attn_mask=None, dropout_p=0.0, 
         # attn_mask shape must be broadcastable to attn_scores
         attn_scores = attn_scores.masked_fill(attn_mask.bool(), float('-inf'))
 
-    # Softmax with numerical stability
+    # Softmax. No NaN guard: softmax only yields NaN when a whole row is -inf, which PE never
+    # produces (vision has no mask; the text causal/cls mask always keeps the diagonal). The old
+    # `masked_fill(torch.isnan(...), 0)` traced to IsNaN -> Cast -> Where after every Softmax
+    # (every attention layer of both towers), which breaks TensorRT's MatMul->Softmax->MatMul
+    # fused-MHA pattern and adds extra passes over the (B, heads, 577, 577) attention matrix.
     attn_probs = F.softmax(attn_scores, dim=-1)
-    attn_probs = attn_probs.masked_fill(torch.isnan(attn_probs), 0.0)  # prevent nan from propagating
 
     if dropout_p > 0.0 and torch.is_grad_enabled():
         attn_probs = F.dropout(attn_probs, p=dropout_p)
