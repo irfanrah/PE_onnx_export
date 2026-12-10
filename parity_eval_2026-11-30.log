@@ -1,0 +1,21 @@
+
+== coco: 200 images  (296s)
+  old_onnx vs new_onnx : cos min 1.000000 mean 1.000000 | mse mean 0.00e+00 max 0.00e+00 | max|d| 0.00e+00  bit-identical True
+  old_trt  vs new_trt  : cos min 0.999877 mean 0.999976 | mse mean 4.67e-08 max 2.40e-07 | max|d| 3.02e-03
+  old_trt  vs new_onnx : cos min 0.999271 mean 0.999929 | mse mean 1.38e-07 max 1.42e-06 | max|d| 6.64e-03
+  new_trt  vs new_onnx : cos min 0.999237 mean 0.999928 | mse mean 1.40e-07 max 1.49e-06 | max|d| 7.03e-03
+  NaN/Inf in outputs   : onnx False  trt False
+
+== cctv: 200 images  (314s)
+  old_onnx vs new_onnx : cos min 1.000000 mean 1.000000 | mse mean 0.00e+00 max 0.00e+00 | max|d| 0.00e+00  bit-identical True
+  old_trt  vs new_trt  : cos min 0.999537 mean 0.999954 | mse mean 8.97e-08 max 9.05e-07 | max|d| 3.36e-03
+  old_trt  vs new_onnx : cos min 0.999438 mean 0.999887 | mse mean 2.22e-07 max 1.10e-06 | max|d| 8.12e-03
+  new_trt  vs new_onnx : cos min 0.999445 mean 0.999887 | mse mean 2.21e-07 max 1.08e-06 | max|d| 9.21e-03
+  NaN/Inf in outputs   : onnx False  trt False
+
+== random: 64 images  (97s)
+  old_onnx vs new_onnx : cos min 1.000000 mean 1.000000 | mse mean 0.00e+00 max 0.00e+00 | max|d| 0.00e+00  bit-identical True
+  old_trt  vs new_trt  : cos min 0.999969 mean 0.999991 | mse mean 1.83e-08 max 6.13e-08 | max|d| 1.46e-03
+  old_trt  vs new_onnx : cos min 0.999936 mean 0.999982 | mse mean 3.63e-08 max 1.24e-07 | max|d| 2.34e-03
+  new_trt  vs new_onnx : cos min 0.999946 mean 0.999981 | mse mean 3.82e-08 max 1.06e-07 | max|d| 2.08e-03
+  NaN/Inf in outputs   : onnx False  trt False
